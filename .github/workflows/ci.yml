@@ -4,8 +4,13 @@ on:
   push:
     branches:
       - main
+permissions:
+  contents: read
 jobs:
   ci:
+    permissions:
+      contents: read
+      pull-requests: read
     uses: SPHTech-Platform/reusable-workflows/.github/workflows/terraform.yaml@main
     with:
       upload_sarif: false
